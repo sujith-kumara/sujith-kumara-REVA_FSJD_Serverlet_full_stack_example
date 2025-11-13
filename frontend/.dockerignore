@@ -1,0 +1,13 @@
+# Frontend Docker ignore file
+
+node_modules/
+npm-debug.log
+build/
+.git
+.gitignore
+*.md
+README.md
+.DS_Store
+.vscode
+.idea
+

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.education</groupId>
+    <artifactId>servlet-demo</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+
+    <name>Servlet Demo Application</name>
+    <description>
+        A teaching-friendly full-stack web application demonstrating
+        Java Servlets, JSP, JSTL, JDBC, and React integration.
+    </description>
+
+    <properties>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        
+        <!-- Version properties -->
+        <servlet.version>4.0.1</servlet.version>
+        <jsp.version>2.3.3</jsp.version>
+        <jstl.version>1.2</jstl.version>
+        <mysql.version>8.0.33</mysql.version>
+    </properties>
+
+    <dependencies>
+        <!-- Servlet API -->
+        <!-- 
+            The Servlet API provides the interfaces and classes needed to build web applications.
+            We use javax.servlet.* classes like HttpServlet, HttpServletRequest, HttpServletResponse.
+        -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <version>${servlet.version}</version>
+            <scope>provided</scope>
+            <!-- 
+                'provided' scope means: available at compile time and runtime,
+                but not packaged in the WAR (Tomcat provides it)
+            -->
+        </dependency>
+
+        <!-- JSP API -->
+        <!-- 
+            JavaServer Pages (JSP) allows embedding Java code in HTML.
+            We use jsp-api for JSP-related classes like HttpJspPage, JspWriter.
+        -->
+        <dependency>
+            <groupId>javax.servlet.jsp</groupId>
+            <artifactId>javax.servlet.jsp-api</artifactId>
+            <version>${jsp.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- JSTL (JavaServer Pages Standard Tag Library) -->
+        <!-- 
+            JSTL provides standard tags for common tasks like loops, conditionals, formatting.
+            Examples: <c:forEach>, <c:if>, <c:out>, <fmt:formatDate>
+        -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>jstl</artifactId>
+            <version>${jstl.version}</version>
+        </dependency>
+
+        <!-- MySQL Connector/J -->
+        <!-- 
+            JDBC driver for MySQL database.
+            This allows Java applications to connect to MySQL using JDBC API.
+        -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>${mysql.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>servlet-demo</finalName>
+        
+        <plugins>
+            <!-- Maven Compiler Plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <source>11</source>
+                    <target>11</target>
+                </configuration>
+            </plugin>
+
+            <!-- Maven WAR Plugin -->
+            <!-- 
+                This plugin packages the webapp as a WAR (Web Application Archive) file.
+                WAR files contain all the compiled classes, JSPs, web.xml, and resources.
+                Tomcat can deploy WAR files by placing them in the webapps directory.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.2.3</version>
+                <configuration>
+                    <warSourceDirectory>src/main/webapp</warSourceDirectory>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+

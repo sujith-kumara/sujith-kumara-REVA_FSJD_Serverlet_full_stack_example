@@ -1,0 +1,36 @@
+# Docker ignore file
+# Files and directories listed here will be excluded from Docker build context
+
+# Git
+.git
+.gitignore
+
+# Documentation
+*.md
+README.md
+docs/
+
+# IDE
+.idea
+.vscode
+*.iml
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Node (for frontend)
+node_modules/
+npm-debug.log
+
+# Maven (for backend)
+target/
+!.mvn/wrapper/maven-wrapper.jar
+

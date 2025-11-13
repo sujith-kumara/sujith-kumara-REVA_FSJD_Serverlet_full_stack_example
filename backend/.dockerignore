@@ -1,0 +1,12 @@
+# Backend Docker ignore file
+
+target/
+.git
+.gitignore
+*.md
+README.md
+.DS_Store
+.vscode
+.idea
+*.iml
+

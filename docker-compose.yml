@@ -1,0 +1,110 @@
+version: '3.8'
+
+# Docker Compose Configuration
+#
+# This file defines and orchestrates multiple containers:
+# 1. MySQL Database Container
+# 2. Backend (Java Servlet/Tomcat) Container
+# 3. Frontend (React/Nginx) Container
+#
+# DOCKER COMPOSE CONCEPTS:
+# - services: Define the containers to run
+# - networks: Containers can communicate using service names
+# - volumes: Persistent data storage
+# - depends_on: Defines startup order
+# - environment: Environment variables for containers
+
+services:
+  # MySQL Database Service
+  mysql-db:
+    image: mysql:8.0
+    container_name: servlet-demo-mysql
+    environment:
+      # MySQL root password
+      MYSQL_ROOT_PASSWORD: root
+      # Database name to create automatically
+      MYSQL_DATABASE: demo
+      # MySQL user (optional)
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppass
+    volumes:
+      # Persistent storage for MySQL data
+      # Data persists even if container is removed
+      - mysql-data:/var/lib/mysql
+      # SQL initialization script (runs on first startup)
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      # Map container port 3306 to host port 3306
+      # Format: "host_port:container_port"
+      - "3306:3306"
+    networks:
+      - servlet-network
+    # Health check ensures MySQL is ready before other services start
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Backend Service (Java Servlet Application)
+  backend:
+    build:
+      # Build context (directory containing Dockerfile)
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: servlet-demo-backend
+    environment:
+      # Database connection settings
+      # Use service name 'mysql-db' to connect (Docker DNS)
+      DB_HOST: mysql-db
+      DB_PORT: 3306
+      DB_NAME: demo
+      DB_USER: root
+      DB_PASS: root
+    ports:
+      # Map container port 8080 to host port 8080
+      - "8080:8080"
+    networks:
+      - servlet-network
+    depends_on:
+      # Wait for MySQL to be healthy before starting
+      mysql-db:
+        condition: service_healthy
+    # Restart policy: restart container if it stops
+    restart: unless-stopped
+
+  # Frontend Service (React Application)
+  frontend:
+    build:
+      # Build context (directory containing Dockerfile)
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: servlet-demo-frontend
+    ports:
+      # Map container port 80 to host port 3000
+      # Access frontend at http://localhost:3000
+      - "3000:80"
+    networks:
+      - servlet-network
+    depends_on:
+      # Wait for backend to be ready before starting
+      - backend
+    # Restart policy: restart container if it stops
+    restart: unless-stopped
+
+# Named Volumes
+# Volumes persist data beyond container lifecycle
+volumes:
+  mysql-data:
+    # MySQL data is stored in this volume
+    # Even if container is removed, data remains
+    driver: local
+
+# Networks
+# Containers on the same network can communicate using service names
+networks:
+  servlet-network:
+    driver: bridge
+    # Bridge network allows containers to communicate
+    # Services can reference each other by name (e.g., mysql-db, backend)
+
